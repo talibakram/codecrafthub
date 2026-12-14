@@ -23,6 +23,17 @@ const ALLOWED_STATUSES = [
 // Middleware that allows Express to read JSON request bodies
 app.use(express.json());
 
+// Enable CORS so frontend dashboard (Live Server) can call the API
+app.use((req, res, next) => {
+  res.header("Access-Control-Allow-Origin", "*");
+  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  res.header("Access-Control-Allow-Headers", "Content-Type");
+  if (req.method === "OPTIONS") {
+    return res.sendStatus(200);
+  }
+  next();
+});
+
 /*
 |--------------------------------------------------------------------------
 | Helper functions for reading and writing courses.json
@@ -291,8 +302,6 @@ app.get('/api/courses/stats', async (req, res) => {
         });
     }
 });
-
-
 
 /**
  * GET /api/courses/:id
